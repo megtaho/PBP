@@ -1474,3 +1474,17 @@ html { scroll-padding-top: 96px; }
 @media (min-width: 1280px) and (max-width: 1439px) {
   .nav-icons > a:first-child { display: none; }
 }
+
+/* Black Joy : deux photos en fondu enchaîné */
+.pillar-duo { position: relative; }
+.pillar-duo img { position: absolute; inset: 0; }
+.pillar-duo img + img { opacity: 0; animation: duo-fade 10s var(--ease) infinite; }
+@keyframes duo-fade { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pillar-duo img + img { animation: none; } }
+.pillar-duo img:first-child { object-position: 50% 30%; } .pillar-duo img + img { object-position: 50% 45%; }
+.march-img.has-img { background-position: 60% 42%; }
+.full-img.has-img[data-img*="prise-de-parole"] { background-position: 40% 0%; }
+/* Prise de parole : sur écrans larges, hauteur proportionnelle pour garder les deux visages */
+@media (min-width: 1024px) {
+  .full-img.has-img[data-img*="prise-de-parole"] { height: auto; aspect-ratio: 2 / 1; max-height: none; background-position: 40% 0%; }
+}
