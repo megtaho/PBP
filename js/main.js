@@ -344,8 +344,19 @@
       if (cf.querySelector('.hp').checked) return; // robot
       ok.hidden = true; err.hidden = true;
       btn.disabled = true; btn.textContent = cf.dataset.sending;
-      const fd = new FormData(cf);
-      fd.delete('redirect');
+      // Mail reçu par l'association : champs en français, dans un ordre lisible
+      const v = (n) => (cf.elements[n] ? cf.elements[n].value.trim() : '');
+      const fd = new FormData();
+      fd.append('access_key', v('access_key'));
+      fd.append('from_name', 'Paris Black Pride · Formulaire de contact');
+      fd.append('subject', `Nouveau message : ${v('objet')} (${v('name')})`);
+      fd.append('replyto', v('email'));
+      fd.append('Nom', v('name'));
+      fd.append('E-mail', v('email'));
+      fd.append('Objet', v('objet'));
+      fd.append('Message', v('message'));
+      fd.append('Envoyé depuis', document.documentElement.lang === 'en' ? 'Version anglaise du site' : 'Version française du site');
+      fd.append('Pour répondre', 'Cliquez simplement sur « Répondre » : la réponse partira vers l’adresse de la personne.');
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 30000);
       let r;
