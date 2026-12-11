@@ -1,0 +1,17 @@
+# Éditeur / système
+.vs/
+.dist/
+.vscode/
+Thumbs.db
+desktop.ini
+~$*
+
+# Documents internes
+*.docx
+
+# Photos originales non optimisées (ne pas publier, voir images/LISEZMOI.txt)
+images/WhatsApp Image*
+images/gala photo par thomas flattard/
+images/marche par thomas flattard/
+images/soirée débat/
+images/logo-source.png

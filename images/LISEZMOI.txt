@@ -1,0 +1,33 @@
+Déposez vos photos ici (JPG) avec ces noms exacts. Sans photo, un dégradé de couleur s'affiche.
+
+hero.mp4        Vidéo d'accueil plein écran (optionnelle) — MP4, sans son, 10–20 s en boucle, < 10 Mo idéalement
+hero.jpg        Photo d'accueil plein écran — paysage, ~2400px de large. Sert aussi d'image d'attente pour la vidéo.
+droits.jpg      Fond de la section "Droits humains"
+culture.jpg     Carte "Créer" (arts, photo, performance)
+savoirs.jpg     Carte "Transmettre & débattre" (colloque, masterclass)
+marche.jpg      Fond de la section "La marche"
+paris-2026.jpg  Photo de Global Black Pride Paris 2026 (format portrait 4:5)
+adherer.jpg, engager.jpg, newsletter.jpg   Cartes "Rejoignez le mouvement" (carrées)
+
+AGENDA ET ARTISTES
+- Les evenements et les artistes se modifient dans js/data.js (mode d emploi en haut du fichier).
+- Photos d artistes : images/artistes/nom.jpg (format portrait 4:5), uniquement avec leur accord ecrit.
+- Supprimer "exemple: true" (ou les entrees d exemple) avant la mise en ligne.
+
+PHOTOS (decembre 2026)
+- Les photos WhatsApp ont ete optimisees dans images/photos/ (versions 2000 px et -sm 900 px, sans metadonnees).
+- hero, marche, droits, culture, savoirs, paris-2026 .jpg sont des recadrages de ces photos.
+- Les fichiers "WhatsApp Image ..." d origine ne sont pas utilises par le site : ne pas les mettre en ligne.
+
+PHOTOS THOMAS FLATTARD (7 decembre 2026)
+- Les photos des dossiers "gala photo par thomas flattard" et "marche par thomas flattard", plus photos/photocall3.jpg et photocall4.jpg,
+  ont ete optimisees dans images/photos/ (gala-*.jpg, marche-*.jpg, photocall-2/3.jpg, versions 2000 px et -sm 900 px, sans metadonnees).
+- Les dossiers d origine et photocall3.jpg / photocall4.jpg ne sont pas utilises par le site : ne pas les mettre en ligne (~75 Mo).
+- Galerie de l accueil (index.html et en/index.html) : 12 photos visibles, les autres (classe "more") derriere le bouton "Voir toutes les photos".
+  Photo paysage = classe "wide" (2 colonnes). Credit photographe = <span class="credit"> dans la legende.
+
+SOIREE DEBAT 2 DECEMBRE 2026 « Repenser les imaginaires queer »
+- Film de la soiree : images/videos/debat-reel.mp4 (+ image d attente debat-reel.jpg). 10 photos : images/photos/debat-*.jpg
+  (3 photos flottantes autour du film + bande defilante).
+- Section « Retour sur » de l accueil (id="debat-imaginaires-queer"), FR et EN. Evenement ajoute dans js/data.js (archives de l agenda).
+- Non utilisees : la photo de la diapositive « En memoire de Joella » et une photo floue. Le dossier « soiree debat » d origine ne doit pas etre mis en ligne.
