@@ -305,12 +305,12 @@
       ['Confidentialité', 'confidentialite.html', ''],
       ['Conditions', 'conditions.html', '']
     ];
-    const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const dlg = document.createElement('dialog');
     dlg.className = 'search-dlg';
     dlg.setAttribute('aria-label', en ? 'Search the site' : 'Rechercher sur le site');
-    dlg.innerHTML = `<div class="search-head">${searchBtn.innerHTML}<input type="search" placeholder="${en ? 'Search…' : 'Rechercher…'}" aria-label="${en ? 'Search' : 'Rechercher'}" autocomplete="off"><button type="button" class="search-close">${en ? 'Close' : 'Fermer'}</button></div><div class="search-results" role="list"></div>`;
+    dlg.innerHTML = `<div class="search-head">${searchBtn.innerHTML}<input type="search" name="q" placeholder="${en ? 'Search…' : 'Rechercher…'}" aria-label="${en ? 'Search' : 'Rechercher'}" autocomplete="off"><button type="button" class="search-close">${en ? 'Close' : 'Fermer'}</button></div><div class="search-results" role="list"></div>`;
     document.body.appendChild(dlg);
     const input = dlg.querySelector('input');
     const out = dlg.querySelector('.search-results');
@@ -331,7 +331,7 @@
     dlg.addEventListener('close', () => searchBtn.focus());
     searchBtn.addEventListener('click', () => { input.value = ''; render(); dlg.showModal(); input.focus(); });
   }
-  // Formulaire de contact (envoi via FormSubmit vers la boîte de l'association)
+  // Formulaire de contact (envoi via Web3Forms vers la boîte de l'association)
   const cf = document.getElementById('contactForm');
   if (cf) {
     const ok = document.getElementById('cfOk');
@@ -341,32 +341,33 @@
     if (/[?&](envoye|sent)=1/.test(location.search)) ok.hidden = false;
     cf.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (cf.querySelector('.hp').value) return; // robot
+      if (cf.querySelector('.hp').checked) return; // robot
       ok.hidden = true; err.hidden = true;
       btn.disabled = true; btn.textContent = cf.dataset.sending;
-      const data = Object.fromEntries(new FormData(cf).entries());
-      delete data._next;
+      const fd = new FormData(cf);
+      fd.delete('redirect');
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 30000);
+      let r;
       try {
-        const r = await fetch(cf.dataset.endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(data),
-          signal: ctrl.signal
-        });
+        // Envoi « simple » (sans en-têtes personnalisés) : pas de requête préalable bloquée
+        r = await fetch(cf.dataset.endpoint, { method: 'POST', body: fd, signal: ctrl.signal });
+      } catch (_) {
+        // Réseau ou navigateur qui bloque l'envoi en arrière-plan : envoi classique du formulaire
         clearTimeout(timer);
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
+        HTMLFormElement.prototype.submit.call(cf);
+        return;
+      }
+      clearTimeout(timer);
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.success === true) {
         cf.reset();
         ok.hidden = false;
         ok.scrollIntoView({ block: 'center' });
-      } catch (_) {
-        clearTimeout(timer);
+      } else {
         err.hidden = false;
-      } finally {
-        btn.disabled = false; btn.textContent = label;
       }
+      btn.disabled = false; btn.textContent = label;
     });
   }
 })();
