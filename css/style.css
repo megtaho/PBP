@@ -1359,3 +1359,72 @@ body.lb-open { overflow: hidden; }
 .footer-bottom { flex-wrap: wrap; gap: 10px 24px; }
 .footer-motto { flex-basis: 100%; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #fff; }
 @media (prefers-reduced-motion: reduce) { .nav-dd-menu, .nav-dd-btn .chev, .socials a { transition: none; } }
+
+/* =====================================================================
+   NAVBAR AGRANDIE + RESPONSIVE
+   ===================================================================== */
+.site-header, .site-header.scrolled { padding-block: 20px; min-height: 84px; }
+.wordmark { font-size: 21px; }
+.wordmark img { height: 46px; }
+.nav-icons > a, .nav-dd-btn { font-size: 15.5px; padding: 10px 13px; gap: 8px; }
+.nav-icons .ico { width: 20px; height: 20px; }
+.nav-dd-menu { min-width: 280px; }
+.nav-dd-menu a { font-size: 15.5px; padding: 11px 16px; }
+.site-header .lang { font-size: 14.5px; }
+.search-btn { width: 46px; height: 46px; }
+.search-btn .ico { width: 21px; height: 21px; }
+.nav-toggle { width: 46px; height: 46px; }
+.nav-toggle span { left: 10px; right: 10px; height: 2px; }
+.nav-toggle span:first-child { top: 18px; }
+.nav-toggle span:last-child { top: 26px; }
+html { scroll-padding-top: 96px; }
+/* Écrans moyens : menu sans icônes pour tout faire tenir */
+@media (min-width: 1280px) and (max-width: 1599px) {
+  .site-header { gap: 12px; }
+  .nav-icons .ico:not(.chev) { display: none; }
+  .nav-icons > a, .nav-dd-btn { padding: 10px 11px; font-size: 15px; }
+}
+@media (max-width: 1279px) { .nav.nav-icons { display: none; } .site-header .nav-toggle { display: block; } .site-header .lang { margin-left: auto; } }
+@media (min-width: 1280px) { .site-header .nav-toggle { display: none; } .nav.nav-icons { display: flex; } }
+@media (max-width: 767px) {
+  .site-header, .site-header.scrolled { padding-block: 14px; min-height: 72px; gap: 6px; }
+  .wordmark { font-size: 18px; }
+  .wordmark img { height: 38px; }
+  .site-header .lang { font-size: 13.5px; padding-left: 6px; }
+}
+@media (max-width: 389px) {
+  .wordmark { font-size: 16px; gap: 7px; }
+  .wordmark img { height: 32px; }
+  .search-btn { width: 40px; height: 40px; }
+  .site-header .lang > * { padding: 6px 4px; }
+}
+.site-header .lang, .site-header .nav + .lang { margin-right: 0; }
+/* Tableaux des pages légales : en cartes sur téléphone */
+@media (max-width: 900px) {
+  .legal-body table, .legal-body tbody, .legal-body tr, .legal-body td { display: block; width: 100%; }
+  .legal-body thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .legal-body tr { border: 1px solid var(--line); border-radius: 14px; padding: 6px 14px; margin-bottom: 12px; }
+  .legal-body td { border: 0; padding: 8px 0; overflow-wrap: anywhere; }
+  .legal-body td + td { border-top: 1px solid var(--line); }
+  .legal-body td[data-label]::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--violet-dark); margin-bottom: 2px; }
+}
+.legal-body td, .legal-body th { overflow-wrap: anywhere; }
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .site-header { gap: 8px; }
+  .nav-icons > a, .nav-dd-btn { padding: 10px 9px; font-size: 14.5px; }
+  .wordmark { font-size: 19px; }
+  .wordmark img { height: 42px; }
+}
+/* Très petits téléphones : logo seul pour laisser la place au menu */
+@media (max-width: 379px) {
+  .site-header, .site-header.scrolled { padding-inline: 14px; }
+  .wordmark { font-size: 0; gap: 0; }
+  .wordmark img { height: 38px; }
+}
+.site-header > * { flex-shrink: 0; }
+.site-header .nav-toggle { flex: none; }
+.overlay-menu small { flex: none; }
+@media (max-width: 479px) {
+  .ess-assoc, .ess-res { padding: 26px 20px; border-radius: 20px; }
+  .ess-assoc h2 { font-size: 1.75rem; }
+}
