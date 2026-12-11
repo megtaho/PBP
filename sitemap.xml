@@ -1,131 +1,145 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://www.votre-domaine.fr/</loc>
+    <loc>https://parisblackpride.fr/</loc>
     <lastmod>2026-11-24</lastmod>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.votre-domaine.fr/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.votre-domaine.fr/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.votre-domaine.fr/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parisblackpride.fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parisblackpride.fr/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parisblackpride.fr/"/>
   </url>
   <url>
-    <loc>https://www.votre-domaine.fr/en/</loc>
+    <loc>https://parisblackpride.fr/en/</loc>
     <lastmod>2026-11-24</lastmod>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.votre-domaine.fr/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.votre-domaine.fr/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.votre-domaine.fr/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parisblackpride.fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parisblackpride.fr/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parisblackpride.fr/"/>
   </url>
   <url>
-    <loc>https://www.votre-domaine.fr/manifeste.html</loc>
+    <loc>https://parisblackpride.fr/manifeste.html</loc>
     <lastmod>2026-11-24</lastmod>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.votre-domaine.fr/manifeste.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.votre-domaine.fr/en/manifesto.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.votre-domaine.fr/manifeste.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parisblackpride.fr/manifeste.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parisblackpride.fr/en/manifesto.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parisblackpride.fr/manifeste.html"/>
   </url>
   <url>
-    <loc>https://www.votre-domaine.fr/en/manifesto.html</loc>
+    <loc>https://parisblackpride.fr/en/manifesto.html</loc>
     <lastmod>2026-11-24</lastmod>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.votre-domaine.fr/manifeste.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.votre-domaine.fr/en/manifesto.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.votre-domaine.fr/manifeste.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parisblackpride.fr/manifeste.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parisblackpride.fr/en/manifesto.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parisblackpride.fr/manifeste.html"/>
   </url>
   <url>
-    <loc>https://www.votre-domaine.fr/mentions-legales.html</loc>
+    <loc>https://parisblackpride.fr/mentions-legales.html</loc>
     <lastmod>2026-11-24</lastmod>
     <priority>0.2</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.votre-domaine.fr/mentions-legales.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.votre-domaine.fr/en/legal-notice.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.votre-domaine.fr/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parisblackpride.fr/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parisblackpride.fr/en/legal-notice.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parisblackpride.fr/mentions-legales.html"/>
   </url>
   <url>
-    <loc>https://www.votre-domaine.fr/en/legal-notice.html</loc>
+    <loc>https://parisblackpride.fr/en/legal-notice.html</loc>
     <lastmod>2026-11-24</lastmod>
     <priority>0.2</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.votre-domaine.fr/mentions-legales.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.votre-domaine.fr/en/legal-notice.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.votre-domaine.fr/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parisblackpride.fr/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parisblackpride.fr/en/legal-notice.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parisblackpride.fr/mentions-legales.html"/>
   </url>
   <url>
-    <loc>https://www.votre-domaine.fr/confidentialite.html</loc>
+    <loc>https://parisblackpride.fr/confidentialite.html</loc>
     <lastmod>2026-11-24</lastmod>
     <priority>0.2</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.votre-domaine.fr/confidentialite.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.votre-domaine.fr/en/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.votre-domaine.fr/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parisblackpride.fr/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parisblackpride.fr/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parisblackpride.fr/confidentialite.html"/>
   </url>
   <url>
-    <loc>https://www.votre-domaine.fr/en/privacy.html</loc>
+    <loc>https://parisblackpride.fr/en/privacy.html</loc>
     <lastmod>2026-11-24</lastmod>
     <priority>0.2</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.votre-domaine.fr/confidentialite.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.votre-domaine.fr/en/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.votre-domaine.fr/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parisblackpride.fr/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parisblackpride.fr/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parisblackpride.fr/confidentialite.html"/>
   </url>
   <url>
-    <loc>https://www.votre-domaine.fr/conditions.html</loc>
+    <loc>https://parisblackpride.fr/conditions.html</loc>
     <lastmod>2026-11-24</lastmod>
     <priority>0.2</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.votre-domaine.fr/conditions.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.votre-domaine.fr/en/terms.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.votre-domaine.fr/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parisblackpride.fr/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parisblackpride.fr/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parisblackpride.fr/conditions.html"/>
   </url>
   <url>
-    <loc>https://www.votre-domaine.fr/en/terms.html</loc>
+    <loc>https://parisblackpride.fr/en/terms.html</loc>
     <lastmod>2026-11-24</lastmod>
     <priority>0.2</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.votre-domaine.fr/conditions.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.votre-domaine.fr/en/terms.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.votre-domaine.fr/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parisblackpride.fr/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parisblackpride.fr/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parisblackpride.fr/conditions.html"/>
   </url>
   <url>
-    <loc>https://www.votre-domaine.fr/agenda.html</loc>
+    <loc>https://parisblackpride.fr/agenda.html</loc>
     <lastmod>2026-11-25</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.votre-domaine.fr/agenda.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.votre-domaine.fr/en/agenda.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.votre-domaine.fr/agenda.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parisblackpride.fr/agenda.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parisblackpride.fr/en/agenda.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parisblackpride.fr/agenda.html"/>
   </url>
   <url>
-    <loc>https://www.votre-domaine.fr/en/agenda.html</loc>
+    <loc>https://parisblackpride.fr/en/agenda.html</loc>
     <lastmod>2026-11-25</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.votre-domaine.fr/agenda.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.votre-domaine.fr/en/agenda.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.votre-domaine.fr/agenda.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parisblackpride.fr/agenda.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parisblackpride.fr/en/agenda.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parisblackpride.fr/agenda.html"/>
   </url>
   <url>
-    <loc>https://www.votre-domaine.fr/artistes.html</loc>
+    <loc>https://parisblackpride.fr/artistes.html</loc>
     <lastmod>2026-11-25</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.votre-domaine.fr/artistes.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.votre-domaine.fr/en/artists.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.votre-domaine.fr/artistes.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parisblackpride.fr/artistes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parisblackpride.fr/en/artists.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parisblackpride.fr/artistes.html"/>
   </url>
   <url>
-    <loc>https://www.votre-domaine.fr/en/artists.html</loc>
+    <loc>https://parisblackpride.fr/en/artists.html</loc>
     <lastmod>2026-11-25</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.votre-domaine.fr/artistes.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.votre-domaine.fr/en/artists.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.votre-domaine.fr/artistes.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parisblackpride.fr/artistes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parisblackpride.fr/en/artists.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parisblackpride.fr/artistes.html"/>
   </url>
   <url>
-    <loc>https://www.votre-domaine.fr/association.html</loc>
+    <loc>https://parisblackpride.fr/association.html</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.votre-domaine.fr/association.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.votre-domaine.fr/en/about.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.votre-domaine.fr/association.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parisblackpride.fr/association.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parisblackpride.fr/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parisblackpride.fr/association.html"/>
   </url>
   <url>
-    <loc>https://www.votre-domaine.fr/en/about.html</loc>
+    <loc>https://parisblackpride.fr/en/about.html</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.votre-domaine.fr/association.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.votre-domaine.fr/en/about.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.votre-domaine.fr/association.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parisblackpride.fr/association.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parisblackpride.fr/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parisblackpride.fr/association.html"/>
+  </url>
+  <url>
+    <loc>https://parisblackpride.fr/contact.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parisblackpride.fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parisblackpride.fr/en/contact.html"/>
+  </url>
+  <url>
+    <loc>https://parisblackpride.fr/en/contact.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parisblackpride.fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parisblackpride.fr/en/contact.html"/>
   </url>
 </urlset>

@@ -272,6 +272,7 @@
       ['Get involved', 'index.html#act', 'Donate, volunteer, join'],
       ['Donate', 'index.html#act', 'Get involved'],
       ['Newsletter', 'index.html#newsletter', 'Follow us'],
+      ['Contact', 'contact.html', 'Contact form, email'],
       ['The manifesto', 'manifesto.html', 'Paris Black Pride 2027'],
       ['Legal notice', 'legal-notice.html', ''],
       ['Privacy', 'privacy.html', ''],
@@ -298,6 +299,7 @@
       ["S'impliquer", 'index.html#agir', 'Don, bénévolat, adhésion'],
       ['Faire un don', 'index.html#agir', "S'impliquer"],
       ['Newsletter', 'index.html#newsletter', 'Suivez-nous'],
+      ['Contact', 'contact.html', 'Formulaire de contact, e-mail'],
       ['Le manifeste', 'manifeste.html', 'Paris Black Pride 2027'],
       ['Mentions légales', 'mentions-legales.html', ''],
       ['Confidentialité', 'confidentialite.html', ''],
@@ -328,5 +330,38 @@
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('close', () => searchBtn.focus());
     searchBtn.addEventListener('click', () => { input.value = ''; render(); dlg.showModal(); input.focus(); });
+  }
+  // Formulaire de contact (envoi via FormSubmit vers la boîte de l'association)
+  const cf = document.getElementById('contactForm');
+  if (cf) {
+    const ok = document.getElementById('cfOk');
+    const err = document.getElementById('cfErr');
+    const btn = cf.querySelector('.cf-submit');
+    const label = btn.textContent;
+    if (/[?&](envoye|sent)=1/.test(location.search)) ok.hidden = false;
+    cf.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (cf.querySelector('.hp').value) return; // robot
+      ok.hidden = true; err.hidden = true;
+      btn.disabled = true; btn.textContent = cf.dataset.sending;
+      const data = Object.fromEntries(new FormData(cf).entries());
+      delete data._next;
+      try {
+        const r = await fetch(cf.dataset.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
+        cf.reset();
+        ok.hidden = false;
+        ok.scrollIntoView({ block: 'center' });
+      } catch (_) {
+        err.hidden = false;
+      } finally {
+        btn.disabled = false; btn.textContent = label;
+      }
+    });
   }
 })();
