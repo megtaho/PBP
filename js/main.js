@@ -346,18 +346,23 @@
       btn.disabled = true; btn.textContent = cf.dataset.sending;
       const data = Object.fromEntries(new FormData(cf).entries());
       delete data._next;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 30000);
       try {
         const r = await fetch(cf.dataset.endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(data)
+          body: JSON.stringify(data),
+          signal: ctrl.signal
         });
+        clearTimeout(timer);
         const j = await r.json().catch(() => ({}));
         if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
         cf.reset();
         ok.hidden = false;
         ok.scrollIntoView({ block: 'center' });
       } catch (_) {
+        clearTimeout(timer);
         err.hidden = false;
       } finally {
         btn.disabled = false; btn.textContent = label;
