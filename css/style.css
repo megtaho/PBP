@@ -1466,3 +1466,11 @@ html { scroll-padding-top: 96px; }
 @media (max-width: 479px) { .cf-submit { align-self: stretch; } }
 .contact-grid { grid-template-columns: minmax(0, 1fr); } .contact-grid > *, .cf-field { min-width: 0; }
 @media (min-width: 960px) { .contact-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
+/* Avec l'onglet Contact : icônes seulement sur très grand écran, « Accueil » masqué (le logo y mène) sur écrans moyens */
+@media (min-width: 1280px) and (max-width: 1719px) {
+  .nav-icons .ico:not(.chev) { display: none; }
+  .nav-icons > a, .nav-dd-btn { gap: 6px; }
+}
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .nav-icons > a:first-child { display: none; }
+}
