@@ -42,7 +42,7 @@ window.PBP = {
         fr: "Une soirée de parole et d'écoute pour interroger nos représentations et inventer d'autres récits queer.",
         en: "An evening of speaking and listening to question how we are represented and imagine other queer stories."
       },
-      galerie: "index.html#debat-imaginaires-queer"
+      galerie: "agenda.html#debat-imaginaires-queer"
     },
     {
       date: "2027-09-15", fin: "2027-09-19", cat: "marche",

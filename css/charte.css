@@ -1,0 +1,266 @@
+/* =====================================================================
+   CHARTE GRAPHIQUE — d'après le rapport d'activité 2026
+   Montserrat (titres, capitales, très gras) · Manrope (texte)
+   Une couleur par chapitre, barre épaisse au-dessus des titres,
+   cercles aux couleurs du logo, bande multicolore.
+   Ce fichier est chargé après style.css et le complète.
+   ===================================================================== */
+:root {
+  --purple: #750787; --purple-t: #f1eaf5;
+  --blue: #004dff;   --blue-t: #e9edf8;
+  --gold: #d99f00;   --gold-t: #fff8d5;
+  --green: #077c31;  --green-t: #e8f5eb;
+  --orange: #d45d00; --orange-t: #ffefe0;
+  --slate: #39444e;  --slate-t: #edf0f4;
+  --pink: #f5a9b8; --sky: #5bcef9; --yellow: #ffe031; --red: #e30303; --brown: #603914; --mint: #81c89a;
+  --ink: #221f1f;
+  --violet: #750787; --violet-dark: #750787; --plum: #4a0456;
+  --grad: linear-gradient(90deg, #750787, #750787);
+  --grad-text: linear-gradient(90deg, #750787, #750787);
+  --paper-2: #f1eaf5;
+  --sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --title: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --rainbow: linear-gradient(90deg, #603914 0 9%, #221f1f 9% 18%, #e30303 18% 27%, #ff8b00 27% 36%, #ffe031 36% 45%, #077c31 45% 54%, #004dff 54% 63%, #750787 63% 72%, #f5a9b8 72% 81%, #5bcef9 81% 90%, #ffffff 90% 100%);
+}
+body { font-family: var(--sans); color: var(--ink); }
+h1, h2, h3, .h2, .wordmark, .btn, .kicker, .label, .nav-icons > a, .nav-dd-btn { font-family: var(--title); }
+.wordmark { font-weight: 800; letter-spacing: -.01em; }
+
+/* Couleurs de chapitre */
+.c-purple { --c: var(--purple); --ct: var(--purple-t); }
+.c-blue   { --c: var(--blue);   --ct: var(--blue-t); }
+.c-gold   { --c: var(--gold);   --ct: var(--gold-t); }
+.c-green  { --c: var(--green);  --ct: var(--green-t); }
+.c-orange { --c: var(--orange); --ct: var(--orange-t); }
+.c-slate  { --c: var(--slate);  --ct: var(--slate-t); }
+
+/* Titre de chapitre : barre épaisse + capitales Montserrat */
+.ch-bar { display: block; width: min(220px, 50%); height: 12px; background: var(--c, var(--purple)); margin-bottom: 22px; }
+.ch-title { font-family: var(--title); font-weight: 800; text-transform: uppercase; letter-spacing: -.005em; line-height: 1.04; font-size: clamp(2rem, 4.2vw, 3.4rem); color: var(--c, var(--purple)); max-width: 20ch; }
+.ch-title.sm { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+.ch-kicker { font-family: var(--title); font-weight: 700; text-transform: uppercase; font-size: .875rem; letter-spacing: .02em; color: var(--ink); margin-top: 14px; }
+.ch-lead { font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.7; max-width: 68ch; margin-top: 22px; }
+.ch-sec { position: relative; padding-block: clamp(64px, 8vw, 112px); overflow: hidden; }
+.ch-sec.tint { background: var(--ct); }
+.ch-sec:not(.tint) + .ch-sec:not(.tint) { padding-top: 0; }
+.ch-head { margin-bottom: clamp(32px, 4vw, 56px); }
+.ch-more { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; font-family: var(--title); font-weight: 700; color: var(--c, var(--purple)); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.ch-more::after { content: "→"; text-decoration: none; transition: transform .3s var(--ease); }
+.ch-more:hover::after { transform: translateX(4px); }
+
+/* Cercles décoratifs (motif du logo) */
+.dots { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.dots i { position: absolute; border-radius: 50%; display: block; }
+.ch-sec > .wrap, .pg-hero > .wrap, .home-hero > .wrap { position: relative; z-index: 1; }
+
+/* Boutons */
+.btn { font-weight: 700; letter-spacing: 0; }
+.btn-accent, .btn-c { background: var(--c, var(--purple)); color: #fff; border: 0; }
+.btn-accent:hover, .btn-c:hover { filter: brightness(1.12); }
+.btn-outline { background: transparent; color: var(--c, var(--purple)); border: 2px solid currentColor; }
+.btn-outline:hover { background: var(--c, var(--purple)); color: #fff; }
+
+/* Bande multicolore (bas de page du rapport) */
+.site-footer { background: var(--ink); position: relative; }
+.site-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: var(--rainbow); }
+.site-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 4px; background: var(--rainbow); opacity: .9; }
+.footer-motto { font-family: var(--title); }
+
+/* Navigation */
+.nav-icons > a[aria-current="page"], .nav-dd-btn.is-current { background: var(--purple-t); color: var(--purple); }
+.nav-cta { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px !important; border-radius: 100px; background: var(--purple) !important; color: #fff !important; font-weight: 700 !important; }
+.nav-cta:hover { filter: brightness(1.15); }
+
+/* =====================================================================
+   ACCUEIL
+   ===================================================================== */
+.home-hero { position: relative; overflow: hidden; background: #fff; padding: clamp(120px, 14vw, 170px) 0 clamp(56px, 7vw, 96px); }
+.home-hero .wrap { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 960px) { .home-hero .wrap { grid-template-columns: 1.05fr .95fr; gap: 56px; } }
+.hh-kicker { font-family: var(--title); font-weight: 500; letter-spacing: .35em; font-size: .8125rem; text-transform: uppercase; margin-bottom: 22px; }
+.hh-title { font-family: var(--title); font-weight: 800; text-transform: uppercase; line-height: 1.02; font-size: clamp(2.3rem, 5.4vw, 4.6rem); letter-spacing: -.01em; }
+.hh-title span { display: block; }
+.hh-title span:last-child { color: var(--purple); }
+.hh-sub { margin-top: 26px; font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.65; max-width: 52ch; }
+.hh-date { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 28px; padding: 12px 18px; border-left: 6px solid var(--orange); background: var(--orange-t); font-family: var(--title); font-weight: 700; color: var(--orange); }
+.hh-date small { font-family: var(--sans); font-weight: 600; color: var(--ink); font-size: .9375rem; }
+.hh-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.hh-visual { position: relative; aspect-ratio: 1 / 1; max-width: 560px; width: 100%; justify-self: center; }
+.hh-visual .ring { position: absolute; border-radius: 50%; overflow: hidden; border: clamp(6px, 1vw, 10px) solid var(--rc); box-shadow: 0 24px 50px -24px rgba(34,31,31,.45); }
+.hh-visual .ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hh-visual .r1 { --rc: var(--pink); width: 62%; aspect-ratio: 1; right: 0; bottom: 4%; }
+.hh-visual .r2 { --rc: var(--yellow); width: 44%; aspect-ratio: 1; left: 2%; top: 4%; }
+.hh-visual .r3 { --rc: var(--blue); width: 26%; aspect-ratio: 1; left: 16%; bottom: 6%; }
+.hh-visual .logo-dot { position: absolute; right: 8%; top: 2%; width: 20%; }
+.home-hero .dots i:nth-child(1) { width: clamp(160px, 22vw, 320px); aspect-ratio: 1; background: var(--purple); right: calc(-1 * clamp(60px, 7vw, 110px)); top: calc(-1 * clamp(60px, 7vw, 110px)); }
+.home-hero .dots i:nth-child(2) { width: clamp(70px, 8vw, 120px); aspect-ratio: 1; background: var(--red); left: -40px; bottom: -40px; }
+.home-hero .dots i:nth-child(3) { width: clamp(50px, 6vw, 90px); aspect-ratio: 1; background: #ff8b00; left: clamp(40px, 6vw, 90px); bottom: -30px; }
+.home-hero .dots i:nth-child(4) { width: 22px; aspect-ratio: 1; background: var(--yellow); right: 30%; top: 110px; }
+.home-hero .dots i:nth-child(5) { width: 36px; aspect-ratio: 1; background: var(--green); left: 48%; bottom: 24px; }
+
+/* Portes d'entrée */
+.doors { display: grid; gap: 18px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .doors { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .doors { grid-template-columns: repeat(4, 1fr); } }
+.door { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 28px 24px 24px; background: var(--ct); border-top: 10px solid var(--c); min-height: 100%; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.door:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -24px rgba(34,31,31,.4); }
+.door h3 { font-family: var(--title); font-weight: 800; text-transform: uppercase; font-size: 1.25rem; line-height: 1.15; color: var(--c); }
+.door p { font-size: .975rem; line-height: 1.6; flex: 1; }
+.door .go { font-family: var(--title); font-weight: 700; color: var(--c); }
+.door .go::after { content: " →"; }
+.assoc-intro { display: grid; gap: 32px; margin-bottom: clamp(40px, 5vw, 64px); }
+@media (min-width: 960px) { .assoc-intro { grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: end; } }
+.assoc-intro p { font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.7; }
+
+/* Chiffres clés (page « en chiffres » du rapport) */
+.stats { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 760px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+.stat { background: var(--ct, var(--purple-t)); padding: 22px 20px; display: flex; flex-direction: column; gap: 6px; }
+.stat strong { font-family: var(--title); font-weight: 800; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1; color: var(--c, var(--purple)); letter-spacing: -.02em; }
+.stat span { font-weight: 600; font-size: .95rem; line-height: 1.4; }
+.stat.big { grid-column: span 2; background: var(--c, var(--purple)); color: #fff; }
+.stat.big strong { color: #fff; font-size: clamp(2.6rem, 5vw, 4.2rem); }
+.stat-note { margin-top: 16px; font-size: .875rem; color: var(--muted); }
+.stat-note a { text-decoration: underline; }
+
+/* Suivre + réseaux sous la lettre d'info */
+.subscribe .socials { justify-content: center; margin: 26px 0 0; }
+
+/* =====================================================================
+   PAGES INTÉRIEURES
+   ===================================================================== */
+.pg-hero { position: relative; overflow: hidden; background: #fff; padding: clamp(130px, 14vw, 180px) 0 clamp(40px, 5vw, 64px); }
+.pg-hero .ch-title { font-size: clamp(2.4rem, 6vw, 4.8rem); max-width: 18ch; }
+.pg-hero .dots i:nth-child(1) { width: clamp(150px, 20vw, 300px); aspect-ratio: 1; background: var(--c); right: calc(-1 * clamp(50px, 6vw, 100px)); top: calc(-1 * clamp(50px, 6vw, 100px)); }
+.pg-hero .dots i:nth-child(2) { width: clamp(60px, 7vw, 110px); aspect-ratio: 1; background: var(--ct); right: clamp(140px, 22vw, 340px); top: clamp(90px, 10vw, 140px); filter: brightness(.93); }
+.pg-hero .dots i:nth-child(3) { width: clamp(30px, 3.5vw, 54px); aspect-ratio: 1; background: var(--ct); right: clamp(60px, 9vw, 150px); top: clamp(190px, 21vw, 300px); filter: brightness(.9); }
+
+/* Grille de cartes simples */
+.cards { display: grid; gap: 18px; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .cards { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .cards.c3 { grid-template-columns: repeat(3, 1fr); } }
+.card { background: var(--ct); padding: 26px 24px; border-left: 6px solid var(--c); }
+.card h3 { font-family: var(--title); font-weight: 800; font-size: 1.15rem; line-height: 1.25; color: var(--c); margin-bottom: 10px; text-transform: uppercase; }
+.card p, .card li { font-size: .975rem; line-height: 1.6; }
+.card .meta { font-family: var(--title); font-weight: 700; font-size: .8125rem; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px; color: var(--ink); }
+.card ul { margin-top: 8px; padding-left: 18px; list-style: disc; }
+.card .mod { margin-top: 10px; font-size: .9rem; color: var(--muted); }
+
+/* Texte courant à deux colonnes */
+.prose { max-width: 72ch; }
+.prose p { font-size: 1.0625rem; line-height: 1.75; margin-bottom: 1em; }
+.prose p.em { font-family: var(--title); font-weight: 700; font-size: 1.2rem; line-height: 1.45; color: var(--c, var(--purple)); }
+.split { display: grid; gap: 40px; }
+@media (min-width: 960px) { .split { grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; } .split.wide-l { grid-template-columns: 1.3fr 1fr; } }
+.split figure img { width: 100%; height: auto; display: block; }
+.split figcaption, .fig-cap { font-size: .8125rem; color: var(--muted); margin-top: 8px; }
+
+/* Citation de l'avant-propos */
+.foreword { display: grid; gap: 28px; background: var(--purple); color: #fff; padding: clamp(28px, 4vw, 56px); }
+@media (min-width: 900px) { .foreword { grid-template-columns: 1.6fr 1fr; align-items: end; } }
+.foreword blockquote p { font-family: var(--title); font-weight: 700; font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.35; }
+.foreword .who { border-left: 4px solid #fff; padding-left: 16px; font-size: .95rem; }
+.foreword .who strong { display: block; font-family: var(--title); font-size: 1.05rem; }
+
+/* 2026 → 2027 : deux organisations distinctes */
+.two-orgs { display: grid; gap: 18px; margin-top: 32px; }
+@media (min-width: 760px) { .two-orgs { grid-template-columns: 1fr auto 1fr; align-items: stretch; } }
+.two-orgs .org { padding: 24px; border-top: 8px solid var(--c); background: var(--ct); }
+.two-orgs .org b { display: block; font-family: var(--title); font-weight: 800; font-size: 2rem; color: var(--c); }
+.two-orgs .org strong { display: block; font-family: var(--title); text-transform: uppercase; margin: 6px 0; }
+.two-orgs .org-arrow { display: grid; place-items: center; font-family: var(--title); font-weight: 800; font-size: 2rem; color: var(--muted); }
+
+/* Réseau international */
+.network { display: grid; gap: 18px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .network { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1200px) { .network { grid-template-columns: repeat(3, 1fr); } }
+.region { padding: 24px; background: var(--ct); border-top: 8px solid var(--c); }
+.region h3 { font-family: var(--title); font-weight: 800; text-transform: uppercase; color: var(--c); font-size: 1.1rem; margin-bottom: 4px; }
+.region .where { font-size: .875rem; color: var(--muted); margin-bottom: 14px; }
+.region ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.region li { background: #fff; padding: 6px 12px; border-radius: 100px; font-size: .875rem; font-weight: 600; }
+.coop { display: grid; gap: 18px; margin-top: 28px; }
+@media (min-width: 900px) { .coop { grid-template-columns: repeat(3, 1fr); } }
+
+/* Partenaires */
+.partners { display: grid; gap: 18px; }
+@media (min-width: 900px) { .partners { grid-template-columns: repeat(2, 1fr); } }
+.partners .card ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.partners .card li { background: #fff; padding: 6px 12px; border-radius: 100px; font-weight: 600; font-size: .9rem; }
+
+/* Frise du calendrier 2027 */
+.timeline { list-style: none; display: grid; gap: 14px; grid-template-columns: 1fr; counter-reset: t; }
+@media (min-width: 640px) { .timeline { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .timeline { grid-template-columns: repeat(4, 1fr); } }
+.timeline li { position: relative; background: #fff; border: 2px solid var(--orange-t); border-top: 8px solid var(--orange); padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+.timeline .when { font-family: var(--title); font-weight: 800; text-transform: uppercase; color: var(--orange); font-size: .95rem; }
+.timeline h3 { font-family: var(--title); font-weight: 800; font-size: 1.05rem; line-height: 1.25; }
+.timeline p { font-size: .9375rem; line-height: 1.55; }
+.timeline .with { margin-top: auto; padding-top: 8px; font-size: .8125rem; color: var(--muted); }
+.timeline .with b { color: var(--ink); }
+.timeline li.final { grid-column: 1 / -1; background: var(--orange); border-color: var(--orange); color: #fff; }
+.timeline li.final .when, .timeline li.final h3 { color: #fff; font-size: 1.4rem; }
+.tl-note { margin-top: 14px; font-size: .875rem; color: var(--muted); }
+
+/* Programme du congrès */
+.days { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .days { grid-template-columns: repeat(5, 1fr); } }
+.day { background: var(--orange-t); padding: 20px 18px; border-top: 8px solid var(--orange); }
+.day .n { font-family: var(--title); font-weight: 800; font-size: 2.2rem; line-height: 1; color: var(--orange); }
+.day h3 { font-family: var(--title); font-weight: 800; font-size: 1rem; text-transform: uppercase; margin: 10px 0 6px; }
+.day p { font-size: .9375rem; line-height: 1.55; }
+
+/* Budget */
+.budget { display: grid; gap: 18px; }
+@media (min-width: 900px) { .budget { grid-template-columns: 1fr 1fr 1fr; } }
+.bar-split { display: flex; height: 46px; margin-top: 14px; overflow: hidden; font-family: var(--title); font-weight: 800; color: #fff; }
+.bar-split span { display: grid; place-items: center; font-size: .95rem; }
+
+/* Tables rondes */
+.rounds { display: grid; gap: 18px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .rounds { grid-template-columns: 1fr 1fr; } }
+.rounds h3 { text-transform: none; }
+
+/* Presse */
+.press { list-style: none; display: grid; gap: 0; border-top: 2px solid var(--ink); }
+.press li { display: grid; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 760px) { .press li { grid-template-columns: 220px 1fr auto; align-items: baseline; } }
+.press b { font-family: var(--title); font-weight: 800; }
+.press a { font-weight: 700; color: var(--c, var(--purple)); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Documents à télécharger */
+.docs { display: grid; gap: 18px; }
+@media (min-width: 900px) { .docs { grid-template-columns: 1fr 1fr; } }
+.doc { display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: start; background: var(--ct); padding: 22px; border-left: 6px solid var(--c); }
+.doc img { width: 100%; height: auto; box-shadow: 0 12px 26px -14px rgba(34,31,31,.5); }
+.doc h3 { font-family: var(--title); font-weight: 800; font-size: 1.1rem; text-transform: uppercase; color: var(--c); margin-bottom: 6px; }
+.doc p { font-size: .95rem; line-height: 1.6; margin-bottom: 14px; }
+.doc .soon { display: inline-block; font-family: var(--title); font-weight: 700; font-size: .8125rem; text-transform: uppercase; color: var(--c); border: 2px solid currentColor; padding: 4px 10px; }
+
+/* Ancienne mise en page : harmonisation */
+.mf-hero { background: #fff; color: var(--ink); position: relative; overflow: hidden; }
+.mf-hero h1 { font-family: var(--title); font-stretch: 100%; font-weight: 800; color: var(--purple); font-size: clamp(2.4rem, 6vw, 4.8rem); line-height: 1.02; max-width: 18ch; }
+.mf-hero h1 em { font-style: normal; font-weight: 800; color: var(--ink); text-transform: uppercase; }
+.mf-hero .sub { font-family: var(--sans); font-style: normal; color: var(--ink); font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
+.mf-hero .kicker { color: var(--ink); }
+.mf-hero::before { content: ""; position: absolute; width: clamp(150px, 20vw, 300px); aspect-ratio: 1; border-radius: 50%; background: var(--purple); right: calc(-1 * clamp(50px, 6vw, 100px)); top: calc(-1 * clamp(50px, 6vw, 100px)); }
+.mf-hero > .wrap::before { content: ""; display: block; width: min(220px, 50%); height: 12px; background: var(--purple); margin-bottom: 22px; }
+.legal-hero { background: #fff; color: var(--ink); }
+.legal-hero h1 { font-family: var(--title); font-stretch: 100%; color: var(--purple); }
+.legal-hero p { color: var(--muted); }
+.contact-hero { background: #fff; }
+.contact-hero h1 { color: var(--purple); font-family: var(--title); font-weight: 800; text-transform: uppercase; }
+.contact-hero p { color: var(--ink); }
+.h2, .section h2.h2 { font-family: var(--title); font-weight: 800; letter-spacing: -.01em; }
+.label { font-family: var(--title); }
+
+@media (prefers-reduced-motion: reduce) { .door, .ch-more::after { transition: none; } .door:hover { transform: none; } }
+
+/* Logo couleur sur fond sombre du pied de page */
+.footer-brand img { background: #fff; padding: 18px 22px; border-radius: 16px; width: 150px; height: auto; }
+.wordmark img { width: auto; height: 46px; }
+.footer-mark { background: linear-gradient(90deg, #f5a9b8, #ffe031 50%, #5bcef9); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-family: var(--title); }
+.mf-hero h1 { text-transform: uppercase; }
+.btn small { margin-left: 6px; font-weight: 600; opacity: .85; }
+@media (max-width: 560px) { .wordmark img { height: 34px; } .wordmark { gap: 8px; font-size: 15px; } }
+@media (max-width: 374px) { .wordmark { font-size: 0; gap: 0; } .wordmark img { height: 40px; } }
