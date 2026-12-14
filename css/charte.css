@@ -264,3 +264,14 @@ h1, h2, h3, .h2, .wordmark, .btn, .kicker, .label, .nav-icons > a, .nav-dd-btn {
 .btn small { margin-left: 6px; font-weight: 600; opacity: .85; }
 @media (max-width: 560px) { .wordmark img { height: 34px; } .wordmark { gap: 8px; font-size: 15px; } }
 @media (max-width: 374px) { .wordmark { font-size: 0; gap: 0; } .wordmark img { height: 40px; } }
+.merci-photo { margin: 0 0 0; }
+.merci-photo img { width: 100%; height: auto; display: block; aspect-ratio: 2290 / 1451; object-fit: cover; }
+.merci-photo figcaption { background: var(--purple); color: #fff; font-family: var(--title); font-weight: 700; font-size: .8125rem; text-transform: uppercase; letter-spacing: .04em; padding: 10px clamp(28px, 4vw, 56px) 0; }
+.foreword .fw-photo { display: block; width: clamp(120px, 14vw, 170px); aspect-ratio: 1; object-fit: cover; object-position: 50% 50%; border-radius: 50%; border: 8px solid var(--pink); margin-bottom: 18px; background: #fff; }
+.foreword .fw-photo { height: auto; width: clamp(130px, 15vw, 190px); }
+.foreword { align-items: center; }
+.foreword .fw-photo { aspect-ratio: auto; border-radius: 20px; width: clamp(150px, 16vw, 210px); }
+.foreword .fw-photo { aspect-ratio: 1; border-radius: 50%; width: clamp(140px, 15vw, 190px); height: auto; object-fit: cover; }
+/* Logo au-dessus des bulles de l'accueil */
+.hh-visual .logo-dot { position: absolute; right: 3%; top: -3%; width: 33%; height: auto; z-index: 2; }
+.hh-visual .r1 { bottom: 0; }
