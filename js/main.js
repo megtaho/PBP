@@ -246,6 +246,30 @@
     dd.addEventListener('focusout', (e) => { if (!dd.contains(e.relatedTarget)) closeDd(); });
   });
 
+  // Carte du monde du réseau international
+  const mapData = document.getElementById('mapData');
+  if (mapData) {
+    const data = JSON.parse(mapData.textContent);
+    const info = document.getElementById('mapInfo');
+    const sel = document.getElementById('mapSelect');
+    const shapes = [...document.querySelectorAll('.world-map [data-place]')];
+    const escH = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const show = (id) => {
+      const p = data[id];
+      if (!p) return;
+      shapes.forEach((s) => s.classList.toggle('is-active', s.dataset.place === id));
+      document.querySelectorAll('.map-arc').forEach((a) => a.classList.toggle('is-active', a.dataset.arc === id));
+      info.className = 'map-info ' + p.c;
+      info.innerHTML = `<p class="map-region">${escH(p.r)}</p><h3>${escH(p.n)}</h3><ul>${p.o.map((o) => `<li>${escH(o)}</li>`).join('')}</ul>`;
+      if (sel) sel.value = id;
+    };
+    shapes.forEach((s) => {
+      s.addEventListener('click', () => show(s.dataset.place));
+      s.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(s.dataset.place); } });
+    });
+    if (sel) sel.addEventListener('change', () => show(sel.value));
+  }
+
   // Recherche dans le site
   const searchBtn = document.getElementById('searchOpen');
   if (searchBtn) {
@@ -267,6 +291,7 @@
       ['Programme 2027', 'pbp-2027.html#programme', 'Conferences, workshops, festival, march'],
       ['Budget 2027', 'pbp-2027.html#budget', 'Travel grants, funding'],
       ['Events', 'agenda.html', 'Upcoming events and archives'],
+      ['News', 'news.html', 'Articles, press releases'],
       ['2027 calendar', 'agenda.html#calendar-2027', 'Provisional calendar'],
       ['Debate evening: rethinking queer imaginaries', 'agenda.html#debat-imaginaires-queer', '2 December 2026'],
       ['2026 in review', 'review-2026.html', 'Global Black Pride Paris 2026'],
@@ -304,6 +329,7 @@
       ['Programme 2027', 'pbp-2027.html#programme', 'Conférences, ateliers, festival, marche'],
       ['Budget 2027', 'pbp-2027.html#budget', 'Bourses de mobilité, financements'],
       ['Agenda', 'agenda.html', 'Rendez-vous à venir et archives'],
+      ['Actualités', 'actualites.html', 'Articles, communiqués'],
       ['Calendrier 2027', 'agenda.html#calendrier-2027', 'Calendrier prévisionnel'],
       ['Soirée débat : repenser les imaginaires queer', 'agenda.html#debat-imaginaires-queer', '2 décembre 2026'],
       ['Retour sur 2026', 'retour-2026.html', 'Global Black Pride Paris 2026'],

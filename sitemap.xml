@@ -190,4 +190,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://parisblackpride.fr/en/resources.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://parisblackpride.fr/ressources.html"/>
   </url>
+  <url>
+    <loc>https://parisblackpride.fr/actualites.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parisblackpride.fr/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parisblackpride.fr/en/news.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parisblackpride.fr/actualites.html"/>
+  </url>
+  <url>
+    <loc>https://parisblackpride.fr/en/news.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parisblackpride.fr/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parisblackpride.fr/en/news.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parisblackpride.fr/actualites.html"/>
+  </url>
 </urlset>
