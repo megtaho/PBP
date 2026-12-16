@@ -1,0 +1,11 @@
+{
+  "titre": "test",
+  "date": "2026-12-16",
+  "categorie": "Actualité",
+  "langue": "fr",
+  "image": "/images/articles/capture-d-écran-2023-03-25-142023.png",
+  "image_alt": "c'est beau",
+  "resume": "j'aime la vie",
+  "texte": "## super travail\n\nbravo",
+  "publie": true
+}
