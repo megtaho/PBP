@@ -13,10 +13,7 @@ backend:
     deleteMedia: "Actualités : suppression de l'image {{path}}"
     openAuthoring: "Actualités : proposition de {{author-name}}"
 
-# Mode relecture : les articles passent par Brouillon → En relecture → Prêt, puis une personne habilitée publie.
-publish_mode: editorial_workflow
-# Pas de lien d'aperçu Vercel (sinon « Vérification de l'aperçu » tourne sans fin).
-show_preview_links: false
+# Publication directe : « Publier » met l'article en ligne (1 à 2 minutes). Brouillon = décocher « Publié sur le site ».
 
 # En local (http://127.0.0.1:8765/admin/), avec « npx decap-server » lancé : pas besoin de connexion GitHub.
 local_backend: true
@@ -31,7 +28,7 @@ public_folder: /images/articles
 collections:
   - name: actualites
     label: Actualités
-    description: "Un article = une fiche, avec son propre statut. Rédacteur·ices : écrivez l'article, cliquez sur « Enregistrer », puis passez-le « En relecture ». La personne chargée de la relecture le passe « Prêt » puis clique sur « Publier » : le site se met à jour en 1 à 2 minutes."
+    description: "Écrivez l'article puis cliquez sur « Publier » : il est en ligne en 1 à 2 minutes. Pour le garder en brouillon, décochez « Publié sur le site » avant de publier."
     editor:
       preview: false
     folder: content/articles
