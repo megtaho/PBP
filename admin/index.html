@@ -9,5 +9,19 @@
 </head>
 <body>
   <script src="https://cdn.jsdelivr.net/npm/decap-cms@3.19.0/dist/decap-cms.js" integrity="sha384-MAdObDadoqoePDQvPhzv1agDE3KloGTIeks4xnidQUtcLLejonvqG0S6cAMuNa2D" crossorigin="anonymous"></script>
+  <script>
+    // Masque le bouton « Vérifier l'aperçu » (pas d'aperçu sur ce site : il tournerait sans fin).
+    (function () {
+      var labels = ["Vérifier l'aperçu", 'Check for Preview'];
+      function hide() {
+        document.querySelectorAll('button').forEach(function (b) {
+          if (labels.indexOf(b.textContent.trim()) !== -1) {
+            (b.parentElement || b).style.display = 'none';
+          }
+        });
+      }
+      new MutationObserver(hide).observe(document.body, { childList: true, subtree: true });
+    })();
+  </script>
 </body>
 </html>
