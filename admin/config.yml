@@ -31,38 +31,36 @@ public_folder: /images/articles
 collections:
   - name: actualites
     label: Actualités
-    description: "Rédacteur·ices : écrivez l'article, cliquez sur « Enregistrer », puis passez-le « En relecture ». La personne chargée de la relecture le passe « Prêt » puis clique sur « Publier » : le site se met à jour en 1 à 2 minutes."
+    description: "Un article = une fiche, avec son propre statut. Rédacteur·ices : écrivez l'article, cliquez sur « Enregistrer », puis passez-le « En relecture ». La personne chargée de la relecture le passe « Prêt » puis clique sur « Publier » : le site se met à jour en 1 à 2 minutes."
     editor:
       preview: false
-    files:
-      - name: articles
-        label: Articles
-        file: content/articles.json
-        fields:
-          - label: Articles
-            name: articles
-            widget: list
-            label_singular: article
-            add_to_top: true
-            collapsed: true
-            summary: "{{fields.date}} — {{fields.titre}}"
-            fields:
-              - { label: "Titre", name: titre, widget: string }
-              - { label: "Date", name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, picker_utc: true }
-              - label: "Catégorie"
-                name: categorie
-                widget: select
-                default: "Actualité"
-                options: ["Actualité", "Communiqué", "Événement", "Plaidoyer", "Presse"]
-              - label: "Langue de l'article"
-                name: langue
-                widget: select
-                default: fr
-                options:
-                  - { label: "Français", value: fr }
-                  - { label: "English", value: en }
-              - { label: "Image principale", name: image, widget: image, required: false, hint: "Photo en format paysage de préférence. Vérifiez que vous avez le droit de la publier." }
-              - { label: "Description de l'image", name: image_alt, widget: string, required: false, hint: "Décrivez la photo en une phrase (pour les personnes malvoyantes)." }
-              - { label: "Résumé", name: resume, widget: text, hint: "2 ou 3 phrases affichées sur la page Actualités et l'accueil." }
-              - { label: "Texte de l'article", name: texte, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image] }
-              - { label: "Publié sur le site", name: publie, widget: boolean, default: true, hint: "Décochez pour garder l'article en brouillon (invisible sur le site)." }
+    folder: content/articles
+    create: true
+    delete: true
+    format: json
+    extension: json
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    identifier_field: titre
+    summary: "{{date}} — {{titre}}"
+    sortable_fields: [date, titre]
+    label_singular: article
+    fields:
+        - { label: "Titre", name: titre, widget: string }
+        - { label: "Date", name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, picker_utc: true }
+        - label: "Catégorie"
+          name: categorie
+          widget: select
+          default: "Actualité"
+          options: ["Actualité", "Communiqué", "Événement", "Plaidoyer", "Presse"]
+        - label: "Langue de l'article"
+          name: langue
+          widget: select
+          default: fr
+          options:
+            - { label: "Français", value: fr }
+            - { label: "English", value: en }
+        - { label: "Image principale", name: image, widget: image, required: false, hint: "Photo en format paysage de préférence. Vérifiez que vous avez le droit de la publier." }
+        - { label: "Description de l'image", name: image_alt, widget: string, required: false, hint: "Décrivez la photo en une phrase (pour les personnes malvoyantes)." }
+        - { label: "Résumé", name: resume, widget: text, hint: "2 ou 3 phrases affichées sur la page Actualités et l'accueil." }
+        - { label: "Texte de l'article", name: texte, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image] }
+        - { label: "Publié sur le site", name: publie, widget: boolean, default: true, hint: "Décochez pour garder l'article en brouillon (invisible sur le site)." }

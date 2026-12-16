@@ -1,4 +1,6 @@
 {
+  "buildCommand": "node scripts/build-articles.js",
+  "outputDirectory": ".",
   "git": {
     "deploymentEnabled": {
       "cms/**": false
