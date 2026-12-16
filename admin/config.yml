@@ -32,6 +32,7 @@ collections:
     editor:
       preview: false
     folder: content/articles
+    preview_path: actualites.html
     create: true
     delete: true
     format: json
