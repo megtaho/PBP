@@ -32,19 +32,53 @@
       function dropdown() { return document.querySelector('[class*="StyledDropdownButton"]'); }
       function isOn(t) { return t.getAttribute('aria-checked') === 'true'; }
 
+      function toasts() { return Array.prototype.slice.call(document.querySelectorAll('[class*="toast"],[class*="Toast"],[role="alert"]')); }
+      function slugify(x) {
+        return String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      }
+      function backToList() { location.hash = '#/collections/actualites'; }
+
       function publish(online) {
         var t = toggle(), dd = dropdown();
         if (!t || !dd) return;
+        var titleEl = document.querySelector('[id^="titre-field-"]');
+        var slug = slugify(titleEl ? titleEl.value : '');
+        // Onglet ouvert tout de suite (sinon le navigateur le bloque), rempli une fois l'article enregistré.
+        var tab = online ? window.open('', '_blank') : null;
+        if (tab) tab.document.write('<p style="font:16px system-ui;padding:24px">Enregistrement de l\'article…</p>');
+        var before = toasts();
+        var start = Date.now();
+
         if (isOn(t) !== online) t.click();
         setTimeout(function () {
           dd.click();
           setTimeout(function () {
             var items = document.querySelectorAll('[role="menuitem"]');
             for (var i = 0; i < items.length; i++) {
-              if (publishNowLabels.indexOf(items[i].textContent.trim()) !== -1) { items[i].click(); return; }
+              if (publishNowLabels.indexOf(items[i].textContent.trim()) !== -1) { items[i].click(); break; }
             }
+            watch();
           }, 200);
         }, 200);
+
+        function watch() {
+          var fresh = toasts().filter(function (e) { return before.indexOf(e) === -1; });
+          var text = fresh.map(function (e) { return e.textContent; }).join(' ');
+          var busy = /…|\.\.\./.test((dropdown() || {}).textContent || '');
+          if (/requis|required|échec|failed|erreur|error|impossible/i.test(text)) {
+            if (tab) tab.close();
+            return;
+          }
+          var saved = /enregistr|saved/i.test(text);
+          var idle = !busy && Date.now() - start > 4000;
+          if (saved || idle) {
+            if (tab) tab.location.href = 'https://parisblackpride.fr/article.html?a=' + encodeURIComponent(slug) + '&attente=1';
+            backToList();
+            return;
+          }
+          if (Date.now() - start > 60000) { if (tab) tab.close(); return; }
+          setTimeout(watch, 300);
+        }
       }
 
       function update() {

@@ -8,8 +8,8 @@
   const en = document.documentElement.lang === 'en';
   const base = en ? '../' : '';
   const T = en
-    ? { read: 'Read', other: 'In French', auto: 'Translated from French', note: 'This article was written in French and translated automatically by Google Translate.', orig: 'Read the original', notfound: 'This article could not be found.', error: 'News could not be loaded.' }
-    : { read: 'Lire', other: 'En anglais', notfound: 'Cet article est introuvable.', error: 'Les actualités n\'ont pas pu être chargées.' };
+    ? { wait: 'Your article is going online (1 to 2 minutes). This page will refresh by itself…', read: 'Read', other: 'In French', auto: 'Translated from French', note: 'This article was written in French and translated automatically by Google Translate.', orig: 'Read the original', notfound: 'This article could not be found.', error: 'News could not be loaded.' }
+    : { wait: 'Votre article est en cours de mise en ligne (1 à 2 minutes). Cette page se mettra à jour toute seule…', read: 'Lire', other: 'En anglais', notfound: 'Cet article est introuvable.', error: 'Les actualités n\'ont pas pu être chargées.' };
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const slug = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   const fmt = (d) => {
@@ -74,7 +74,10 @@
     </a>`;
   };
 
-  fetch(base + 'content/articles.json', { cache: 'no-cache' })
+  // ?attente=1 (ouvert depuis l'admin après « Publier ») : on patiente le temps de la mise en ligne.
+  const waiting = new URLSearchParams(location.search).has('attente');
+  let tries = 0;
+  const load = () => fetch(base + 'content/articles.json' + (waiting ? '?t=' + Date.now() : ''), { cache: 'no-cache' })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((data) => {
       const all = (data.articles || [])
@@ -98,7 +101,12 @@
         const id = new URLSearchParams(location.search).get('a');
         const found = all.find((x) => x.id === id);
         const msg = single.querySelector('[data-news-msg]');
-        if (!found) { msg.textContent = T.notfound; return; }
+        if (!found) {
+          if (waiting && tries++ < 30) { msg.textContent = T.wait; setTimeout(load, 10000); return; }
+          msg.textContent = T.notfound;
+          return;
+        }
+        if (waiting) history.replaceState(null, '', location.pathname + '?a=' + encodeURIComponent(found.id));
         return translate(found, true).then((a) => showArticle(a, msg));
       }
     })
@@ -106,6 +114,7 @@
       lists.forEach((el) => { if (el.dataset.news === 'list') el.innerHTML = `<p class="news-empty">${T.error}</p>`; });
       if (single) single.querySelector('[data-news-msg]').textContent = T.error;
     });
+  load();
 
   function showArticle(a, msg) {
     msg.hidden = true;
