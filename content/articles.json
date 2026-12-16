@@ -1,3 +1,26 @@
 {
-  "articles": []
+  "articles": [
+    {
+      "image_alt": "plaet",
+      "publie": true,
+      "resume": "soiahea oroajd\n",
+      "date": "2026-12-15",
+      "titre": "test 2",
+      "categorie": "Actualité",
+      "texte": "hajdaj\n\n### djdnad,pa",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7iq1rjeI1_G4jRG6O_uENX1rCbgsQeCAMw5ySJBerjQ&s=10",
+      "langue": "fr"
+    },
+    {
+      "image_alt": "photographe test",
+      "publie": true,
+      "resume": "trop bien",
+      "date": "2026-12-16",
+      "titre": "Yes Queen",
+      "categorie": "Actualité",
+      "texte": "\n\n## Test\n\nil est important de faire du bien",
+      "image": "/images/articles/autonauts_1-768x432.jpg",
+      "langue": "fr"
+    }
+  ]
 }
