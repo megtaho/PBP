@@ -7,9 +7,14 @@ backend:
   base_url: https://parisblackpride.fr
   auth_endpoint: api/auth
   commit_messages:
+    create: "Actualités : création par {{author-name}}"
     update: "Actualités : mise à jour par {{author-name}}"
     uploadMedia: "Actualités : ajout de l'image {{path}}"
     deleteMedia: "Actualités : suppression de l'image {{path}}"
+    openAuthoring: "Actualités : proposition de {{author-name}}"
+
+# Mode relecture : les articles passent par Brouillon → En relecture → Prêt, puis une personne habilitée publie.
+publish_mode: editorial_workflow
 
 # En local (http://127.0.0.1:8765/admin/), avec « npx decap-server » lancé : pas besoin de connexion GitHub.
 local_backend: true
@@ -24,7 +29,7 @@ public_folder: /images/articles
 collections:
   - name: actualites
     label: Actualités
-    description: "Ajoutez, modifiez ou retirez les articles de la page Actualités. Cliquez sur « Publier » en haut à droite pour mettre le site à jour (1 à 2 minutes)."
+    description: "Rédacteur·ices : écrivez l'article, cliquez sur « Enregistrer », puis passez-le « En relecture ». La personne chargée de la relecture le passe « Prêt » puis clique sur « Publier » : le site se met à jour en 1 à 2 minutes."
     editor:
       preview: false
     files:

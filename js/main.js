@@ -270,6 +270,11 @@
     if (sel) sel.addEventListener('change', () => show(sel.value));
   }
 
+  // Lien « Connexion » du pied de page : visible seulement sur le navigateur d'une personne déjà connectée à l'espace de rédaction
+  try {
+    if (localStorage.getItem('decap-cms-user')) document.querySelectorAll('.footer-login').forEach((a) => { a.hidden = false; });
+  } catch (e) { /* stockage indisponible */ }
+
   // Recherche dans le site
   const searchBtn = document.getElementById('searchOpen');
   if (searchBtn) {
