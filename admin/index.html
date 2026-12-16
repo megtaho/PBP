@@ -10,17 +10,85 @@
 <body>
   <script src="https://cdn.jsdelivr.net/npm/decap-cms@3.19.0/dist/decap-cms.js" integrity="sha384-MAdObDadoqoePDQvPhzv1agDE3KloGTIeks4xnidQUtcLLejonvqG0S6cAMuNa2D" crossorigin="anonymous"></script>
   <script>
-    // Masque le bouton « Vérifier l'aperçu » (pas d'aperçu sur ce site : il tournerait sans fin).
+    // Retouches de l'espace d'administration :
+    // - masque le bouton « Vérifier l'aperçu » (pas d'aperçu sur ce site : il tournerait sans fin) ;
+    // - remplace le bouton « Publier » du haut par deux boutons en bas de l'article : « Publier » et « Mettre en brouillon ».
     (function () {
-      var labels = ["Vérifier l'aperçu", 'Check for Preview'];
-      function hide() {
-        document.querySelectorAll('button').forEach(function (b) {
-          if (labels.indexOf(b.textContent.trim()) !== -1) {
-            (b.parentElement || b).style.display = 'none';
-          }
-        });
+      var css = document.createElement('style');
+      css.textContent =
+        '.pbp-hide{display:none!important}' +
+        '.pbp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:32px 0 48px;padding:18px 20px;background:#fff;border:2px solid #dfe3ea;border-radius:8px}' +
+        '.pbp-bar button{font:700 15px/1.2 system-ui,sans-serif;padding:14px 24px;border-radius:6px;cursor:pointer;border:1px solid transparent}' +
+        '.pbp-bar button:disabled{opacity:.55;cursor:wait}' +
+        '.pbp-pub{background:#077c31;color:#fff}.pbp-pub:hover{background:#05652a}' +
+        '.pbp-draft{background:#f1f3f7;color:#39444e;border-color:#cfd5df!important}.pbp-draft:hover{background:#e4e8ef}' +
+        '.pbp-state{margin-left:auto;font:14px/1.4 system-ui,sans-serif;color:#5b6470}';
+      document.head.appendChild(css);
+
+      var previewLabels = ["Vérifier l'aperçu", 'Check for Preview'];
+      var publishNowLabels = ['Publier maintenant', 'Publish now'];
+
+      function toggle() { return document.querySelector('button[role="switch"][id^="publie-field-"]'); }
+      function dropdown() { return document.querySelector('[class*="StyledDropdownButton"]'); }
+      function isOn(t) { return t.getAttribute('aria-checked') === 'true'; }
+
+      function publish(online) {
+        var t = toggle(), dd = dropdown();
+        if (!t || !dd) return;
+        if (isOn(t) !== online) t.click();
+        setTimeout(function () {
+          dd.click();
+          setTimeout(function () {
+            var items = document.querySelectorAll('[role="menuitem"]');
+            for (var i = 0; i < items.length; i++) {
+              if (publishNowLabels.indexOf(items[i].textContent.trim()) !== -1) { items[i].click(); return; }
+            }
+          }, 200);
+        }, 200);
       }
-      new MutationObserver(hide).observe(document.body, { childList: true, subtree: true });
+
+      function update() {
+        document.querySelectorAll('button').forEach(function (b) {
+          if (previewLabels.indexOf(b.textContent.trim()) !== -1) (b.parentElement || b).classList.add('pbp-hide');
+        });
+
+        var t = toggle();
+        if (!t) return;
+        var title = document.querySelector('label[for^="titre-field-"]');
+        var box = t;
+        while (box && title && !box.contains(title)) box = box.parentElement;
+        if (!box) return;
+
+        // La case « Publié sur le site » est pilotée par les boutons du bas : on la cache.
+        var field = t;
+        while (field.parentElement && field.parentElement !== box) field = field.parentElement;
+        field.classList.add('pbp-hide');
+
+        // Bouton « Publier » du haut caché (il reste utilisé en coulisse).
+        var dd = dropdown();
+        var wrap = dd && dd.closest('[class*="ToolbarDropdown"]');
+        if (wrap) wrap.classList.add('pbp-hide');
+
+        var bar = box.querySelector(':scope > .pbp-bar');
+        if (!bar) {
+          bar = document.createElement('div');
+          bar.className = 'pbp-bar';
+          bar.innerHTML =
+            '<button type="button" class="pbp-pub">Publier</button>' +
+            '<button type="button" class="pbp-draft">Mettre en brouillon</button>' +
+            '<span class="pbp-state"></span>';
+          bar.querySelector('.pbp-pub').addEventListener('click', function () { publish(true); });
+          bar.querySelector('.pbp-draft').addEventListener('click', function () { publish(false); });
+          box.appendChild(bar);
+        }
+        var busy = !!dd && /…|\.\.\./.test(dd.textContent);
+        bar.querySelectorAll('button').forEach(function (b) { b.disabled = busy; });
+        var state = bar.querySelector('.pbp-state');
+        var txt = busy ? 'Enregistrement en cours…' : isOn(t) ? 'Statut : visible sur le site' : 'Statut : brouillon (invisible sur le site)';
+        if (state.textContent !== txt) state.textContent = txt;
+      }
+
+      new MutationObserver(update).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-checked'] });
     })();
   </script>
 </body>
